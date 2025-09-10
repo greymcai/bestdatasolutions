@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://bestdatasolutions.com/sitemap.xml
+
+# Crawl delay for polite crawling
+Crawl-delay: 1
+
+# Allow all pages
+Allow: /pages/
+Allow: /css/
+Allow: /js/
+Allow: /assets/
+
+# Block any potential admin or sensitive directories
+Disallow: /admin/
+Disallow: /private/
+Disallow: /.env
+Disallow: /config/
+
+# SEO optimization
+Host: bestdatasolutions.com

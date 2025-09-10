@@ -1,0 +1,195 @@
+You are Replit. Create a **static website project** for **Best Data Solutions**.  
+The site must replicate the **layout, theme, and functionality of https://www.skillerszone.com/**,  
+but use **Best Data Solutions’ content**.  
+
+-------------------------------------
+1) PROJECT REQUIREMENTS
+-------------------------------------
+- Create static HTML pages (no frameworks, no backend).
+- File structure:
+  /index.html
+  /pages/services.html
+  /pages/case-studies.html
+  /pages/blog.html
+  /pages/contact.html
+  /pages/privacy.html
+  /css/styles.css   <-- all styling here
+  /js/main.js       <-- nav, animations, accordion, carousel, lazyload
+  /assets/img/      <-- images in WebP/AVIF
+  /assets/icons/    <-- SVG icons
+- Must be responsive (mobile-first).
+- Must include smooth animations, hover effects, sticky nav, carousels, accordion FAQ.
+- All forms integrated with **FormSubmit**.
+- Footer credit: “Developed by www.greymc.co.za” linking to https://www.greymc.co.za.
+- Generate sitemap.xml + robots.txt.
+
+-------------------------------------
+2) HOMEPAGE (index.html)
+-------------------------------------
+Hero Section:
+- H1: "Empowering Businesses with Smart IT & Data Solutions"
+- Subhead: "Your trusted partner for IT support, software solutions, data management, and digital growth."
+- Buttons: "Get Started Today" (primary), "Contact Us" (secondary)
+
+Services Section (3x2 grid):
+1. IT Support & Maintenance
+2. Software Development
+3. Data Management & Analytics
+4. Web Development & Design
+5. Digital Marketing
+6. Cloud Solutions
+
+Methodology Section (5 steps, horizontal timeline):
+1. Consultation & Strategy
+2. Planning & Development
+3. Implementation
+4. Monitoring & Optimization
+5. Ongoing Support
+
+Stats Section:
+- 100+ satisfied clients
+- 250+ successful projects
+- 8+ years of experience
+- 24/7 IT Support
+
+Case Studies Carousel (preview of 3):
+1. Enterprise IT Infrastructure Upgrade
+2. Custom E-Commerce Platform
+3. Data Analytics for Healthcare
+CTA: "View All Case Studies" → /pages/case-studies.html
+
+Testimonials Carousel:
+- John M., NY: "Best Data Solutions transformed our IT infrastructure."
+- Priya R., London: "Their software team delivered beyond expectations."
+- Ahmed S., Dubai: "Reliable, professional, innovative."
+
+Blog Preview Section (3–6 cards):
+- Top IT Trends in 2025
+- How Data Analytics Transforms Business
+- The Future of Cloud Solutions
+
+Global Offices Grid:
+- USA Office (placeholder)
+- UK Office (placeholder)
+- India Office (placeholder)
+
+Contact CTA:
+- "Let’s build the future of your business together."
+- Button: "Book a Free Consultation"
+
+-------------------------------------
+3) CASE STUDIES PAGE (/pages/case-studies.html)
+-------------------------------------
+Hero: "Real Projects. Real Results."
+Intro: "See how Best Data Solutions has helped businesses transform through technology, data, and innovation."
+
+Case Study 1: Enterprise IT Infrastructure Upgrade
+- Challenge: downtime + outdated servers
+- Solution: 24/7 support, cloud migration
+- Results: 65% less downtime, stronger security
+
+Case Study 2: Custom E-Commerce Platform
+- Challenge: scalable, secure online store
+- Solution: custom platform, payments, inventory
+- Results: 300% sales boost, 99.9% uptime
+
+Case Study 3: Data Analytics for Healthcare
+- Challenge: siloed patient data
+- Solution: unified dashboard, predictive analytics
+- Results: 40% better scheduling, improved outcomes
+
+Layout: grid of cards, “Read More” expanders, “Download PDF” CTA
+Schema: CaseStudy JSON-LD for each case
+
+-------------------------------------
+4) CONTACT PAGE (/pages/contact.html)
+-------------------------------------
+Form integrated with FormSubmit:
+Fields: Name, Email, Phone, Service Dropdown, Message
+Hidden fields: _subject, _honeypot, _captcha, _template=table, redirect
+CTA: "Send Message"
+
+Show office details + optional map embed.
+
+-------------------------------------
+5) SEO
+-------------------------------------
+- Titles + descriptions per page
+- Open Graph + Twitter cards
+- JSON-LD: LocalBusiness, Service, CaseStudy, BlogPosting
+- Canonical tags
+- sitemap.xml + robots.txt
+
+-------------------------------------
+6) JAVASCRIPT (/js/main.js)
+-------------------------------------
+Functions:
+- Mobile nav toggle
+- Smooth scroll
+- IntersectionObserver for scroll animations
+- FAQ accordion toggle (ARIA expanded)
+- Testimonials + Case Studies carousels
+- LazyLoad fallback
+- Basic form validation
+
+-------------------------------------
+7) CSS (/css/styles.css)
+-------------------------------------
+/* Best Data Solutions — Global CSS */
+/* Inspired by SkillersZone layout */
+
+:root {
+  --color-bg: #0f172a;
+  --color-surface: #111827;
+  --color-elev: #0b1220;
+  --color-text: #e5e7eb;
+  --color-muted: #9ca3af;
+  --color-primary: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-accent: #38bdf8;
+  --color-border: #1f2937;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 4px 16px rgba(0,0,0,.12);
+  --shadow-md: 0 10px 30px rgba(0,0,0,.18);
+  --container: 1240px;
+  --gutter: 24px;
+  --transition: 240ms cubic-bezier(.2,.8,.2,1);
+}
+
+body {
+  margin: 0;
+  font-family: Inter, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+a { color: var(--color-accent); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--color-primary); }
+
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+.section { padding: 72px 0; }
+.grid { display: grid; gap: 24px; }
+
+h1,h2,h3 { margin: 0 0 12px; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); }
+
+.btn { display: inline-flex; padding: 12px 18px; border-radius: var(--radius); cursor: pointer; }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-primary:hover { background: var(--color-primary-700); }
+
+.card { background: var(--color-elev); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 22px; }
+
+.hero { padding: 96px 0; text-align: center; }
+.services { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.timeline { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); }
+.stats { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); }
+
+.carousel-track { display: flex; gap: 16px; overflow-x: auto; scroll-behavior: smooth; }
+.faq-item { border: 1px solid var(--color-border); border-radius: var(--radius); }
+.footer { padding: 48px 0; background: var(--color-surface); }
+
+-------------------------------------
+END PROMPT
+-------------------------------------
